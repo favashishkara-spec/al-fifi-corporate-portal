@@ -218,102 +218,82 @@ export const HomePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-2xl border border-border-subtle p-8 flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-soft-mint text-deep-petrol flex items-center justify-center mb-6">
-                  <span className="material-symbols-outlined text-2xl" aria-hidden="true">
-                    public
-                  </span>
+          <div className="flex flex-col gap-6">
+            {[
+              {
+                icon: 'public',
+                title: 'International Sourcing',
+                desc: 'Direct procurement from 25+ international suppliers across 9+ sourcing countries, ensuring authentic branded confectionery and competitive landed costs.',
+                tags: ['Global Procurement', 'Customs Clearance'],
+                img: 'images/stitch/services/image_2.png',
+                alt: 'International sourcing at Jeddah Islamic Port',
+              },
+              {
+                icon: 'local_shipping',
+                title: 'Wholesale & Van Sales',
+                desc: 'Scheduled bulk wholesale supply and 7+ dedicated van-sales routes delivering directly to supermarkets, hypermarkets, and neighbourhood stores.',
+                tags: ['Direct Store Delivery', 'Bulk Wholesale'],
+                img: 'images/stitch/services/image_3.png',
+                alt: 'Al FiFi branded van sales fleet at distribution dock',
+              },
+              {
+                icon: 'ac_unit',
+                title: 'Cold-Chain Warehousing',
+                desc: 'Temperature-controlled storage across 6+ warehouses in Saudi Arabia, protecting fine chocolates and spreads from heat through every season.',
+                tags: ['Climate Control', '6+ Warehouses'],
+                img: 'images/stitch/services/image_1.png',
+                alt: 'Temperature-controlled cold-chain warehouse in Jeddah',
+              },
+            ].map((srv) => (
+              <div
+                key={srv.title}
+                className="bg-white rounded-2xl border border-border-subtle p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center fifi-card-lift"
+              >
+                <div className="lg:col-span-7 flex flex-col gap-4 order-2 lg:order-1">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-soft-mint text-deep-petrol flex items-center justify-center shrink-0">
+                      <span className="material-symbols-outlined text-xl" aria-hidden="true">
+                        {srv.icon}
+                      </span>
+                    </div>
+                    <h3 className="text-2xl font-medium text-charcoal">{srv.title}</h3>
+                  </div>
+                  <p className="text-sm md:text-base text-charcoal-muted leading-relaxed">
+                    {srv.desc}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    {srv.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="text-xs bg-slate-tint text-deep-petrol px-3 py-1 rounded-md"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="pt-2">
+                    <Link
+                      to="/services"
+                      className="inline-flex items-center gap-2 text-sm font-medium text-deep-petrol hover:text-fifi-teal transition-colors"
+                    >
+                      <span>View solutions</span>
+                      <span className="material-symbols-outlined text-base" aria-hidden="true">
+                        east
+                      </span>
+                    </Link>
+                  </div>
                 </div>
-                <h3 className="text-2xl font-medium text-charcoal mb-3">International Sourcing</h3>
-                <p className="text-sm text-charcoal-muted leading-relaxed mb-6">
-                  Direct procurement from 25+ international suppliers across 9+ sourcing countries,
-                  ensuring authentic branded confectionery and competitive landed costs.
-                </p>
-                <div className="flex flex-wrap gap-2 mb-8">
-                  <span className="text-xs bg-slate-tint text-deep-petrol px-3 py-1 rounded-md">
-                    Global Procurement
-                  </span>
-                  <span className="text-xs bg-slate-tint text-deep-petrol px-3 py-1 rounded-md">
-                    Customs Clearance
-                  </span>
+                <div className="lg:col-span-5 order-1 lg:order-2">
+                  <div className="aspect-[16/10] rounded-xl overflow-hidden bg-midnight-teal border border-border-subtle">
+                    <img
+                      src={`${base}${srv.img}`}
+                      alt={srv.alt}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                 </div>
               </div>
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-2 text-sm font-medium text-deep-petrol hover:text-fifi-teal transition-colors"
-              >
-                <span>View solutions</span>
-                <span className="material-symbols-outlined text-base" aria-hidden="true">
-                  east
-                </span>
-              </Link>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-border-subtle p-8 flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-soft-mint text-deep-petrol flex items-center justify-center mb-6">
-                  <span className="material-symbols-outlined text-2xl" aria-hidden="true">
-                    local_shipping
-                  </span>
-                </div>
-                <h3 className="text-2xl font-medium text-charcoal mb-3">Wholesale &amp; Van Sales</h3>
-                <p className="text-sm text-charcoal-muted leading-relaxed mb-6">
-                  Scheduled bulk wholesale supply and 7+ dedicated van-sales routes delivering
-                  directly to supermarkets, hypermarkets, and neighbourhood stores.
-                </p>
-                <div className="flex flex-wrap gap-2 mb-8">
-                  <span className="text-xs bg-slate-tint text-deep-petrol px-3 py-1 rounded-md">
-                    Direct Store Delivery
-                  </span>
-                  <span className="text-xs bg-slate-tint text-deep-petrol px-3 py-1 rounded-md">
-                    Bulk Wholesale
-                  </span>
-                </div>
-              </div>
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-2 text-sm font-medium text-deep-petrol hover:text-fifi-teal transition-colors"
-              >
-                <span>View solutions</span>
-                <span className="material-symbols-outlined text-base" aria-hidden="true">
-                  east
-                </span>
-              </Link>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-border-subtle p-8 flex flex-col justify-between">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-soft-mint text-deep-petrol flex items-center justify-center mb-6">
-                  <span className="material-symbols-outlined text-2xl" aria-hidden="true">
-                    ac_unit
-                  </span>
-                </div>
-                <h3 className="text-2xl font-medium text-charcoal mb-3">Cold-Chain Warehousing</h3>
-                <p className="text-sm text-charcoal-muted leading-relaxed mb-6">
-                  Temperature-controlled storage across 6+ warehouses in Saudi Arabia, protecting
-                  fine chocolates and spreads from heat through every season.
-                </p>
-                <div className="flex flex-wrap gap-2 mb-8">
-                  <span className="text-xs bg-slate-tint text-deep-petrol px-3 py-1 rounded-md">
-                    Climate Control
-                  </span>
-                  <span className="text-xs bg-slate-tint text-deep-petrol px-3 py-1 rounded-md">
-                    6+ Warehouses
-                  </span>
-                </div>
-              </div>
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-2 text-sm font-medium text-deep-petrol hover:text-fifi-teal transition-colors"
-              >
-                <span>View solutions</span>
-                <span className="material-symbols-outlined text-base" aria-hidden="true">
-                  east
-                </span>
-              </Link>
-            </div>
+            ))}
           </div>
         </div>
       </section>
