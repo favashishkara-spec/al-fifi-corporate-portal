@@ -13,76 +13,48 @@
   body {
     overflow-x: hidden;
   }
-
-  /* Optical typography scales */
-  .display-hero {
-    font-size: clamp(2.85rem, 6.2vw, 5.75rem);
-    font-weight: 400;
-    line-height: 1.04;
-    letter-spacing: -0.032em;
-  }
-
-  .display-section {
-    font-size: clamp(2.125rem, 4.1vw, 3.85rem);
-    font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-  }
-
-  .display-secondary {
-    font-size: clamp(1.5rem, 2.3vw, 2.2rem);
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-  }
-
-  .body-editorial {
-    font-size: clamp(1rem, 1.05vw, 1.15rem);
-    font-weight: 400;
-    line-height: 1.72;
-  }
-
-  .label-editorial {
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
 }
 
-.container-editorial {
-  width: 100%;
-  max-width: 1440px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: clamp(1.25rem, 6.5vw, 6rem);
-  padding-right: clamp(1.25rem, 6.5vw, 6rem);
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  vertical-align: middle;
 }
 
-.section-space {
-  padding-top: clamp(5rem, 9vw, 9.5rem);
-  padding-bottom: clamp(5rem, 9vw, 9.5rem);
+.fifi-reveal {
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
-/* Subtle image zoom hover */
-.image-zoom-frame img {
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+.fifi-reveal.is-hidden {
+  opacity: 0;
+  transform: translateY(22px);
 }
 
-.image-zoom-frame:hover img {
-  transform: scale(1.03);
+.fifi-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* Respect reduced motion */
+.fifi-card-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fifi-card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px -14px rgba(0, 43, 44, 0.14);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .fifi-reveal,
+  .fifi-card-lift {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
   }
 }

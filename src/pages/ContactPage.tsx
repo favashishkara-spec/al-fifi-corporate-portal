@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { COMPANY_CONTACT } from '../data/companyData';
-import { useGsapReveal } from '../hooks/useGsapReveal';
+import { useLocation } from 'react-router-dom';
+import { useStitchReveal } from '../hooks/useStitchReveal';
 
 const ENQUIRY_TYPES = [
   'Wholesale Pricing',
@@ -9,224 +8,259 @@ const ENQUIRY_TYPES = [
   'Distribution Enquiry',
   'Supplier Partnership',
   'General Enquiry',
-] as const;
+];
 
 export const ContactPage: React.FC = () => {
   const pageRef = useRef<HTMLDivElement>(null);
-  const [searchParams] = useSearchParams();
+  const { search } = useLocation();
+  useStitchReveal(pageRef, false);
 
   const [fullName, setFullName] = useState('');
   const [companyName, setCompanyName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [enquiryType, setEnquiryType] = useState<string>(ENQUIRY_TYPES[0]);
+  const [enquiryType, setEnquiryType] = useState('Wholesale Pricing');
   const [message, setMessage] = useState('');
-  const [draftPrepared, setDraftPrepared] = useState(false);
-
-  useGsapReveal(pageRef);
+  const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    const typeParam = searchParams.get('type');
-    const categoryParam = searchParams.get('category');
+    const params = new URLSearchParams(search);
+    const enquiry = params.get('enquiry');
+    const category = params.get('category');
 
-    if (typeParam && ENQUIRY_TYPES.includes(typeParam as (typeof ENQUIRY_TYPES)[number])) {
-      setEnquiryType(typeParam);
+    if (enquiry && ENQUIRY_TYPES.includes(enquiry)) {
+      setEnquiryType(enquiry);
     }
-    if (categoryParam) {
-      setMessage(
-        `Hello Al FiFi Trading Company,\n\nWe would like to request wholesale pricing and availability for ${categoryParam}.`
+    if (category) {
+      setMessage((prev) =>
+        prev ? prev : `Enquiring about wholesale pricing and availability for: ${category}.`
       );
     }
-  }, [searchParams]);
+  }, [search]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`[Al FiFi Website] ${enquiryType} — ${companyName || fullName}`);
-    const body = encodeURIComponent(
-      `Full Name: ${fullName}\nCompany Name: ${companyName}\nEmail: ${email}\nPhone: ${phone}\nEnquiry Type: ${enquiryType}\n\nMessage:\n${message}`
+    const subject = encodeURIComponent(
+      `[Al FiFi Website] ${enquiryType} — ${companyName.trim()}`
     );
-    window.location.href = `mailto:${COMPANY_CONTACT.email}?subject=${subject}&body=${body}`;
-    setDraftPrepared(true);
+    const body = encodeURIComponent(
+      `Full Name: ${fullName.trim()}\n` +
+        `Company Name: ${companyName.trim()}\n` +
+        `Email Address: ${email.trim()}\n` +
+        `Phone Number: ${phone.trim()}\n` +
+        `Enquiry Type: ${enquiryType}\n\n` +
+        `Message:\n${message.trim()}`
+    );
+    setSubmitted(true);
+    window.location.href = `mailto:foodfeefee@gmail.com?subject=${subject}&body=${body}`;
   };
+
+  const base = import.meta.env.BASE_URL;
 
   return (
     <div ref={pageRef}>
-      {/* Header */}
-      <section className="bg-[#F8F7F3] pt-40 pb-16 lg:pt-48 lg:pb-20">
-        <div className="container-editorial">
-          <div className="max-w-3xl">
-            <h1 className="display-hero text-[#172524]">Let's start a conversation.</h1>
-            <p className="body-editorial text-[#172524]/75 mt-6 max-w-2xl">
-              Connect with our Jeddah headquarters for wholesale pricing, product availability,
-              distribution partnerships, or supplier enquiries.
+      {/* Contact Header & Bento Form Layout */}
+      <section className="py-16 md:py-24 bg-slate-tint">
+        <div className="max-w-[1360px] mx-auto px-5 md:px-10">
+          <div className="max-w-3xl mb-12">
+            <p className="text-xs font-medium tracking-widest uppercase text-deep-petrol mb-3">
+              Jeddah Commercial Desk
+            </p>
+            <h1 className="text-4xl sm:text-5xl font-medium tracking-tight text-charcoal mb-4">
+              Let&apos;s start a conversation.
+            </h1>
+            <p className="text-base md:text-lg text-on-surface-variant">
+              Connect with our Jeddah commercial team for wholesale pricing, product availability,
+              or supplier partnerships across Saudi Arabia.
             </p>
           </div>
-        </div>
-      </section>
 
-      {/* Form & Contact Details */}
-      <section className="bg-white section-space">
-        <div className="container-editorial">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start">
-            {/* Left: Contact Information */}
-            <div className="lg:col-span-5 space-y-10" data-reveal>
-              <div className="space-y-3 border-t border-[#172524]/15 pt-6">
-                <h2 className="label-editorial text-[#009D9A]">Headquarters</h2>
-                <address className="not-italic text-[16px] leading-[1.75] text-[#172524]">
-                  <p className="font-medium">{COMPANY_CONTACT.name}</p>
-                  <p className="text-[#172524]/75">{COMPANY_CONTACT.addressLine1}</p>
-                  <p className="text-[#172524]/75">{COMPANY_CONTACT.addressLine2}</p>
-                  <p className="text-[#172524]/75">{COMPANY_CONTACT.country}</p>
-                </address>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Left Column: Direct Contact Bento Cards */}
+            <div className="lg:col-span-5 flex flex-col gap-6">
+              <div className="bg-white rounded-2xl border border-border-subtle p-7 flex flex-col gap-3">
+                <span className="text-xs font-medium tracking-widest uppercase text-deep-petrol">
+                  Headquarters
+                </span>
+                <p className="text-base text-charcoal leading-relaxed">
+                  Al FiFi Trading Company Modern Stores
+                  <br />
+                  King Faisal Street, Al Mahjar District
+                  <br />
+                  Jeddah, Saudi Arabia
+                </p>
+                <a
+                  href="https://maps.google.com/?q=King+Faisal+Street+Al+Mahjar+District+Jeddah+Saudi+Arabia"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-deep-petrol hover:text-primary transition-colors pt-1"
+                >
+                  <span>View Jeddah Location</span>
+                  <span className="material-symbols-outlined text-base" aria-hidden="true">
+                    location_on
+                  </span>
+                </a>
               </div>
 
-              <div className="space-y-4 border-t border-[#172524]/15 pt-6">
-                <h2 className="label-editorial text-[#009D9A]">Direct Channels</h2>
-                <div className="space-y-3 text-[16px]">
-                  <p>
-                    <span className="block text-[13px] text-[#172524]/55">WhatsApp</span>
-                    <a
-                      href={COMPANY_CONTACT.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#003B3B] font-medium hover:text-[#009D9A] transition-colors"
+              <div className="bg-white rounded-2xl border border-border-subtle p-7 flex flex-col gap-4">
+                <span className="text-xs font-medium tracking-widest uppercase text-deep-petrol">
+                  Direct Channels
+                </span>
+                <div className="flex flex-col gap-2.5">
+                  <a
+                    href="https://wa.me/966530053668"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 text-base text-charcoal hover:text-primary transition-colors tabular-nums"
+                  >
+                    <span
+                      className="material-symbols-outlined text-deep-petrol text-lg"
+                      aria-hidden="true"
                     >
-                      {COMPANY_CONTACT.whatsappDisplay}
-                    </a>
-                  </p>
-                  <p>
-                    <span className="block text-[13px] text-[#172524]/55">Email</span>
-                    <a
-                      href={`mailto:${COMPANY_CONTACT.email}`}
-                      className="text-[#003B3B] font-medium hover:text-[#009D9A] transition-colors"
+                      chat
+                    </span>
+                    <span>WhatsApp: +966 53 005 3668</span>
+                  </a>
+                  <a
+                    href="mailto:foodfeefee@gmail.com"
+                    className="inline-flex items-center gap-2.5 text-base text-charcoal hover:text-primary transition-colors"
+                  >
+                    <span
+                      className="material-symbols-outlined text-deep-petrol text-lg"
+                      aria-hidden="true"
                     >
-                      {COMPANY_CONTACT.email}
-                    </a>
-                  </p>
+                      mail
+                    </span>
+                    <span>foodfeefee@gmail.com</span>
+                  </a>
+                </div>
+                <div className="pt-1">
+                  <a
+                    href="https://wa.me/966530053668"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-deep-petrol hover:bg-midnight-teal text-white text-sm font-medium px-6 py-3 rounded-lg transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                      chat
+                    </span>
+                    <span>Chat on WhatsApp</span>
+                  </a>
                 </div>
               </div>
 
-              <div className="space-y-4 border-t border-[#172524]/15 pt-6">
-                <h2 className="label-editorial text-[#009D9A]">Social Media</h2>
-                <div className="flex flex-wrap gap-6 text-[15px] text-[#172524]/80">
+              <div className="bg-white rounded-2xl border border-border-subtle p-7 flex flex-col gap-3">
+                <span className="text-xs font-medium tracking-widest uppercase text-deep-petrol">
+                  Social Channels
+                </span>
+                <div className="flex flex-wrap items-center gap-6 text-sm font-medium text-charcoal">
                   <a
-                    href={COMPANY_CONTACT.social.linkedin}
+                    href="https://www.linkedin.com/company/al-fifi-trading-company/home/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#009D9A] transition-colors"
+                    className="hover:text-primary transition-colors"
                   >
                     LinkedIn
                   </a>
                   <a
-                    href={COMPANY_CONTACT.social.instagram}
+                    href="https://www.instagram.com/fifitradingcompany/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#009D9A] transition-colors"
+                    className="hover:text-primary transition-colors"
                   >
                     Instagram
                   </a>
                   <a
-                    href={COMPANY_CONTACT.social.facebook}
+                    href="https://www.facebook.com/p/Al-FIFI-Trading-CO-61581986474538/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="hover:text-[#009D9A] transition-colors"
+                    className="hover:text-primary transition-colors"
                   >
                     Facebook
                   </a>
                 </div>
               </div>
-
-              <div className="pt-2">
-                <a
-                  href={COMPANY_CONTACT.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-6 py-3.5 text-[15px] font-medium rounded-[6px] bg-[#009D9A] text-white hover:bg-[#003B3B] transition-colors duration-300"
-                >
-                  Chat on WhatsApp
-                </a>
-              </div>
             </div>
 
-            {/* Right: Professional Enquiry Form (email-draft functionality) */}
-            <div className="lg:col-span-7" data-reveal>
-              <form
-                onSubmit={handleSubmit}
-                className="bg-[#F8F7F3] p-8 sm:p-12 rounded-[8px] space-y-6"
-              >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="fullName" className="block text-[14px] font-medium text-[#172524] mb-2">
-                      Full Name *
-                    </label>
-                    <input
-                      id="fullName"
-                      type="text"
-                      required
-                      value={fullName}
-                      onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Your full name"
-                      className="w-full px-4 py-3 bg-white border border-[#172524]/15 rounded-[6px] text-[15px] text-[#172524] focus:outline-none focus:border-[#009D9A]"
-                    />
-                  </div>
+            {/* Right Column: Professional Enquiry Form */}
+            <div
+              id="enquiry-form"
+              className="lg:col-span-7 bg-white border border-border-subtle rounded-2xl p-7 md:p-10"
+            >
+              <h2 className="text-2xl md:text-3xl font-medium text-charcoal mb-1.5">
+                Business Enquiry
+              </h2>
+              <p className="text-sm md:text-base text-on-surface-variant mb-8 text-balance">
+                Complete the form below to prepare an email draft directly to our commercial desk.
+              </p>
 
-                  <div>
-                    <label htmlFor="companyName" className="block text-[14px] font-medium text-[#172524] mb-2">
-                      Company Name *
-                    </label>
-                    <input
-                      id="companyName"
-                      type="text"
-                      required
-                      value={companyName}
-                      onChange={(e) => setCompanyName(e.target.value)}
-                      placeholder="Your company or store"
-                      className="w-full px-4 py-3 bg-white border border-[#172524]/15 rounded-[6px] text-[15px] text-[#172524] focus:outline-none focus:border-[#009D9A]"
-                    />
-                  </div>
-                </div>
+              <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-sm font-medium text-charcoal">Full Name</span>
+                  <input
+                    id="field-name"
+                    name="fullName"
+                    type="text"
+                    required
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    placeholder="Your full name"
+                    className="w-full bg-white border border-border-subtle rounded-lg px-4 py-3 text-sm text-charcoal placeholder:text-on-surface-variant/60 focus:outline-none focus:border-deep-petrol focus:ring-1 focus:ring-deep-petrol"
+                  />
+                </label>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div>
-                    <label htmlFor="email" className="block text-[14px] font-medium text-[#172524] mb-2">
-                      Email Address *
-                    </label>
-                    <input
-                      id="email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="name@company.com"
-                      className="w-full px-4 py-3 bg-white border border-[#172524]/15 rounded-[6px] text-[15px] text-[#172524] focus:outline-none focus:border-[#009D9A]"
-                    />
-                  </div>
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-sm font-medium text-charcoal">Company Name</span>
+                  <input
+                    id="field-company"
+                    name="companyName"
+                    type="text"
+                    required
+                    value={companyName}
+                    onChange={(e) => setCompanyName(e.target.value)}
+                    placeholder="Company or retail group"
+                    className="w-full bg-white border border-border-subtle rounded-lg px-4 py-3 text-sm text-charcoal placeholder:text-on-surface-variant/60 focus:outline-none focus:border-deep-petrol focus:ring-1 focus:ring-deep-petrol"
+                  />
+                </label>
 
-                  <div>
-                    <label htmlFor="phone" className="block text-[14px] font-medium text-[#172524] mb-2">
-                      Phone Number *
-                    </label>
-                    <input
-                      id="phone"
-                      type="tel"
-                      required
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+966 5X XXX XXXX"
-                      className="w-full px-4 py-3 bg-white border border-[#172524]/15 rounded-[6px] text-[15px] text-[#172524] focus:outline-none focus:border-[#009D9A]"
-                    />
-                  </div>
-                </div>
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-sm font-medium text-charcoal">Email Address</span>
+                  <input
+                    id="field-email"
+                    name="email"
+                    type="email"
+                    required
+                    inputMode="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="name@company.com"
+                    className="w-full bg-white border border-border-subtle rounded-lg px-4 py-3 text-sm text-charcoal placeholder:text-on-surface-variant/60 focus:outline-none focus:border-deep-petrol focus:ring-1 focus:ring-deep-petrol"
+                  />
+                </label>
 
-                <div>
-                  <label htmlFor="enquiryType" className="block text-[14px] font-medium text-[#172524] mb-2">
-                    Enquiry Type
-                  </label>
+                <label className="flex flex-col gap-1.5">
+                  <span className="text-sm font-medium text-charcoal">Phone Number</span>
+                  <input
+                    id="field-phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    inputMode="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="+966 5X XXX XXXX"
+                    className="w-full bg-white border border-border-subtle rounded-lg px-4 py-3 text-sm text-charcoal placeholder:text-on-surface-variant/60 focus:outline-none focus:border-deep-petrol focus:ring-1 focus:ring-deep-petrol"
+                  />
+                </label>
+
+                <label className="flex flex-col gap-1.5 sm:col-span-2">
+                  <span className="text-sm font-medium text-charcoal">Enquiry Type</span>
                   <select
-                    id="enquiryType"
+                    id="field-type"
+                    name="enquiryType"
                     value={enquiryType}
                     onChange={(e) => setEnquiryType(e.target.value)}
-                    className="w-full px-4 py-3 bg-white border border-[#172524]/15 rounded-[6px] text-[15px] text-[#172524] focus:outline-none focus:border-[#009D9A]"
+                    className="w-full bg-white border border-border-subtle rounded-lg px-4 py-3 text-sm text-charcoal focus:outline-none focus:border-deep-petrol focus:ring-1 focus:ring-deep-petrol"
                   >
                     {ENQUIRY_TYPES.map((type) => (
                       <option key={type} value={type}>
@@ -234,140 +268,74 @@ export const ContactPage: React.FC = () => {
                       </option>
                     ))}
                   </select>
-                </div>
+                </label>
 
-                <div>
-                  <label htmlFor="message" className="block text-[14px] font-medium text-[#172524] mb-2">
-                    Message *
-                  </label>
+                <label className="flex flex-col gap-1.5 sm:col-span-2">
+                  <span className="text-sm font-medium text-charcoal">Message</span>
                   <textarea
-                    id="message"
+                    id="field-message"
+                    name="message"
+                    rows={4}
                     required
-                    rows={5}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Tell us about your wholesale requirements, target brands, or distribution enquiry..."
-                    className="w-full px-4 py-3 bg-white border border-[#172524]/15 rounded-[6px] text-[15px] text-[#172524] focus:outline-none focus:border-[#009D9A]"
+                    placeholder="Share your product categories, estimated volume, or partnership details..."
+                    className="w-full bg-white border border-border-subtle rounded-lg px-4 py-3 text-sm text-charcoal placeholder:text-on-surface-variant/60 focus:outline-none focus:border-deep-petrol focus:ring-1 focus:ring-deep-petrol"
                   />
-                </div>
+                </label>
 
-                <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
+                <div className="sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center px-7 py-3.5 text-[15px] font-medium rounded-[6px] bg-[#003B3B] text-white hover:bg-[#009D9A] transition-colors duration-300"
+                    className="inline-flex items-center justify-center bg-deep-petrol hover:bg-midnight-teal text-white text-sm font-medium px-8 py-3.5 rounded-lg transition-colors"
                   >
-                    Prepare Email Draft
+                    Open Email Draft
                   </button>
-                  <span className="text-[13px] text-[#172524]/60">
-                    Opens your email client addressed to {COMPANY_CONTACT.email}
+                  <span className="text-xs text-on-surface-variant">
+                    Directs to foodfeefee@gmail.com
                   </span>
                 </div>
-
-                {draftPrepared && (
-                  <p className="text-[14px] text-[#003B3B] bg-[#DFF5F1] px-4 py-3 rounded-[6px]">
-                    Your email draft has been prepared for {COMPANY_CONTACT.email}. You can also
-                    reach us directly on WhatsApp at {COMPANY_CONTACT.whatsappDisplay}.
-                  </p>
-                )}
               </form>
+
+              {submitted && (
+                <div className="mt-6 p-4 rounded-xl bg-soft-mint text-charcoal border border-primary/20">
+                  <p className="text-sm">
+                    Your email draft has been prepared for <strong>foodfeefee@gmail.com</strong>.
+                    You can also reach our team immediately on{' '}
+                    <a
+                      href="https://wa.me/966530053668"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline font-medium"
+                    >
+                      WhatsApp (+966 53 005 3668)
+                    </a>
+                    .
+                  </p>
+                </div>
+              )}
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Jeddah Al Mahjar District Location Map */}
-          <div className="mt-20 pt-14 border-t border-[#172524]/12" data-reveal>
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-              <div>
-                <p className="label-editorial text-[#009D9A]">Location</p>
-                <h2 className="display-secondary text-[#172524] mt-1">
-                  Al Mahjar District, Jeddah
-                </h2>
-              </div>
-              <a
-                href="https://maps.google.com/?q=King+Faisal+Street+Al+Mahjar+Jeddah+Saudi+Arabia"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[14px] font-medium text-[#003B3B] hover:text-[#009D9A] transition-colors"
-              >
-                Open in Google Maps
-              </a>
-            </div>
-            <div className="relative w-full h-[360px] rounded-[8px] overflow-hidden border border-[#172524]/10 bg-[#002B2C] text-white">
-              {/* Architectural Jeddah & Al Mahjar District location visual */}
-              <svg
-                viewBox="0 0 1200 360"
-                className="w-full h-full object-cover"
-                preserveAspectRatio="xMidYMid slice"
-                role="img"
-                aria-label="Map illustrating Al FiFi Trading Company headquarters on King Faisal Street, Al Mahjar District, Jeddah"
-              >
-                <rect width="1200" height="360" fill="#002B2C" />
-                {/* Red Sea coastline */}
-                <path
-                  d="M0 0 H290 C275 85, 315 160, 285 245 C265 295, 295 330, 310 360 H0 Z"
-                  fill="#003B3B"
-                />
-                <path
-                  d="M290 0 C275 85, 315 160, 285 245 C265 295, 295 330, 310 360"
-                  stroke="#009D9A"
-                  strokeWidth="1.5"
-                  strokeOpacity="0.45"
-                  fill="none"
-                />
-                {/* Urban arterial grid */}
-                <g stroke="#DFF5F1" strokeOpacity="0.1" strokeWidth="1">
-                  <line x1="340" y1="80" x2="1200" y2="80" />
-                  <line x1="310" y1="180" x2="1200" y2="180" />
-                  <line x1="330" y1="275" x2="1200" y2="275" />
-                  <line x1="480" y1="0" x2="480" y2="360" />
-                  <line x1="680" y1="0" x2="680" y2="360" />
-                  <line x1="900" y1="0" x2="900" y2="360" />
-                </g>
-                {/* King Faisal Street */}
-                <path
-                  d="M300 220 Q560 190 740 175 T1180 140"
-                  stroke="#009D9A"
-                  strokeWidth="2.5"
-                  strokeOpacity="0.7"
-                  fill="none"
-                />
-                <text
-                  x="135"
-                  y="185"
-                  fill="#DFF5F1"
-                  fillOpacity="0.45"
-                  fontSize="12"
-                  letterSpacing="3"
-                  fontFamily="Poppins, sans-serif"
-                >
-                  RED SEA
-                </text>
-                <text
-                  x="335"
-                  y="130"
-                  fill="#DFF5F1"
-                  fillOpacity="0.55"
-                  fontSize="11"
-                  letterSpacing="1.5"
-                  fontFamily="Poppins, sans-serif"
-                >
-                  JEDDAH ISLAMIC PORT
-                </text>
-                <circle cx="315" cy="136" r="4" fill="#009D9A" fillOpacity="0.7" />
-                {/* Headquarters Marker */}
-                <circle cx="680" cy="180" r="28" fill="#009D9A" fillOpacity="0.18" />
-                <circle cx="680" cy="180" r="10" fill="#009D9A" />
-                <circle cx="680" cy="180" r="4" fill="#FFFFFF" />
-              </svg>
-
-              <div className="absolute bottom-6 left-6 right-6 sm:right-auto sm:max-w-md bg-[#002B2C]/90 backdrop-blur-sm border border-white/15 rounded-[6px] p-5">
-                <p className="text-[11px] uppercase tracking-[0.14em] text-[#DFF5F1]/75">
-                  Jeddah Headquarters
+      {/* Jeddah Headquarters Visual Banner */}
+      <section className="py-16 bg-white">
+        <div className="max-w-[1360px] mx-auto px-5 md:px-10">
+          <div className="rounded-2xl overflow-hidden min-h-[260px] md:aspect-[16/7] bg-midnight-teal relative flex items-end">
+            <img
+              src={`${base}images/stitch/contact/image_1.png`}
+              alt="Jeddah, Saudi Arabia headquarters location"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-midnight-teal/95 via-midnight-teal/65 to-transparent" />
+            <div className="relative z-10 p-6 md:p-10 min-w-0">
+              <div className="text-white min-w-0">
+                <p className="text-xl md:text-2xl font-medium">
+                  Al Mahjar District, King Faisal Street
                 </p>
-                <p className="text-[15px] font-medium text-white mt-1">
-                  Modern Stores, King Faisal Street
-                </p>
-                <p className="text-[13px] text-white/75 mt-0.5">
-                  Al Mahjar District, Jeddah, Kingdom of Saudi Arabia
+                <p className="text-sm md:text-base text-soft-mint/90">
+                  Jeddah, Kingdom of Saudi Arabia
                 </p>
               </div>
             </div>

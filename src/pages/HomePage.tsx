@@ -1,382 +1,569 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import {
-  HOME_STATS,
-  LOGISTICS_STATS,
-  PRODUCT_CATEGORIES,
-} from '../data/companyData';
-import { PORTFOLIO_BRANDS } from '../components/BrandLogos';
-import { EnquiryClosing } from '../components/EnquiryClosing';
-import { useGsapReveal } from '../hooks/useGsapReveal';
+import { BrandLogosGrid } from '../components/BrandLogosGrid';
+import { useStitchReveal } from '../hooks/useStitchReveal';
 
-gsap.registerPlugin(ScrollTrigger);
+type CategoryKey = 'chocolates' | 'biscuits' | 'snacks' | 'spreads';
+
+const CATEGORY_TABS: {
+  key: CategoryKey;
+  label: string;
+  img: string;
+  alt: string;
+  desc: string;
+}[] = [
+  {
+    key: 'chocolates',
+    label: 'Chocolates & Sweets',
+    img: 'images/stitch/products/image_1.png',
+    alt: 'Chocolates and Sweets wholesale collection',
+    desc: 'Fine milk and dark chocolate bars, boxed pralines, and seasonal gifting assortments from leading European and global confectionery houses.',
+  },
+  {
+    key: 'biscuits',
+    label: 'Biscuits & Wafers',
+    img: 'images/stitch/products/image_2.png',
+    alt: 'Biscuits and Wafers wholesale collection',
+    desc: 'Crisp European butter biscuits, layered hazelnut wafers, and family-pack sweet baked goods tailored for Saudi supermarkets.',
+  },
+  {
+    key: 'snacks',
+    label: 'Savoury Snacks',
+    img: 'images/stitch/products/image_3.png',
+    alt: 'Savoury Snacks wholesale collection',
+    desc: 'Internationally popular savoury crisps, baked crackers, and impulse-ready convenience snacks for modern retail and minimarkets.',
+  },
+  {
+    key: 'spreads',
+    label: 'Chocolate Spreads',
+    img: 'images/stitch/products/image_4.png',
+    alt: 'Chocolate Spreads wholesale collection',
+    desc: 'Silky hazelnut-cocoa spreads, duo-swirl jars, and breakfast pantry staples supplied in retail and wholesale case quantities.',
+  },
+];
 
 export const HomePage: React.FC = () => {
   const pageRef = useRef<HTMLDivElement>(null);
-  const heroImgRef = useRef<HTMLImageElement>(null);
-  const [activeCategoryIdx, setActiveCategoryIdx] = useState(0);
-  const touchStartX = useRef<number | null>(null);
+  const [activeCat, setActiveCat] = useState<CategoryKey>('chocolates');
+  const [imgFading, setImgFading] = useState(false);
 
-  useGsapReveal(pageRef);
+  useStitchReveal(pageRef, true);
 
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+  const base = import.meta.env.BASE_URL;
+  const currentCat = CATEGORY_TABS.find((c) => c.key === activeCat) ?? CATEGORY_TABS[0];
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.hero-stagger',
-        { y: 28, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1.05,
-          stagger: 0.14,
-          ease: 'power3.out',
-          delay: 0.1,
-        }
-      );
-
-      if (heroImgRef.current) {
-        gsap.to(heroImgRef.current, {
-          scale: 1.06,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroImgRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.8,
-          },
-        });
-      }
-    }, pageRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  const activeCategory = PRODUCT_CATEGORIES[activeCategoryIdx];
-  const isDarkCategory = activeCategory.textTone === 'light';
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current === null) return;
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 48) {
-      if (diff > 0) {
-        setActiveCategoryIdx((prev) => (prev + 1) % PRODUCT_CATEGORIES.length);
-      } else {
-        setActiveCategoryIdx((prev) => (prev - 1 + PRODUCT_CATEGORIES.length) % PRODUCT_CATEGORIES.length);
-      }
-    }
-    touchStartX.current = null;
+  const handleSelectCat = (key: CategoryKey) => {
+    if (key === activeCat) return;
+    setImgFading(true);
+    setTimeout(() => {
+      setActiveCat(key);
+      setImgFading(false);
+    }, 160);
   };
 
   return (
     <div ref={pageRef}>
-      {/* SECTION 01 — Cinematic Hero (Seamless Panorama, Van Right-Bottom) */}
-      <section className="relative min-h-screen flex items-end bg-[#002B2C] text-white overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            ref={heroImgRef}
-            src={`${import.meta.env.BASE_URL}images/hero-van-panorama.jpg`}
-            alt="Al FiFi Trading Company branded teal distribution vehicle at Jeddah logistics warehouse"
-            className="w-full h-full object-cover object-[82%_bottom] lg:object-right-bottom scale-[1.01]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#002B2C]/80 via-[#002B2C]/30 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#002B2C]/65 via-transparent to-[#002B2C]/25" />
-        </div>
+      {/* Section 01: Framed Zajel-Style Hero + Floating Action Dock */}
+      <section className="pt-5 pb-12 px-4 md:px-8">
+        <div className="max-w-[1360px] mx-auto">
+          <div className="relative rounded-2xl overflow-hidden bg-midnight-teal text-white min-h-[520px] md:min-h-[600px] flex items-center">
+            <img
+              src={`${base}images/stitch/home/image_1.png`}
+              alt="Al FiFi branded teal delivery van parked at Jeddah distribution warehouse"
+              className="absolute inset-0 w-full h-full object-cover object-[72%_center] md:object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-midnight-teal/90 via-midnight-teal/70 to-midnight-teal/35 md:from-midnight-teal/85 md:via-midnight-teal/50 md:via-45% md:to-transparent" />
 
-        <div className="relative z-10 container-editorial pt-36 pb-16 lg:pb-24">
-          <div className="max-w-2xl">
-            <h1 className="hero-stagger display-hero text-white">
-              From Jeddah
-              <br />
-              to your store.
-            </h1>
-
-            <p className="hero-stagger body-editorial text-[#DFF5F1]/90 mt-6 max-w-md">
-              Al FiFi Trading Company imports and distributes premium chocolates, confectionery
-              and packaged foods for retailers and wholesalers across Saudi Arabia.
-            </p>
-
-            <div className="hero-stagger mt-10 flex flex-wrap items-center gap-4">
-              <Link
-                to="/products"
-                className="inline-flex items-center justify-center px-7 py-3.5 text-[15px] font-medium rounded-[6px] bg-[#009D9A] text-white hover:bg-[#00b3af] transition-colors duration-300"
-              >
-                Explore Our Products
-              </Link>
-              <Link
-                to="/about"
-                className="inline-flex items-center justify-center px-7 py-3.5 text-[15px] font-medium rounded-[6px] border border-white/30 text-white hover:bg-white/10 transition-colors duration-300"
-              >
-                Discover Al FiFi
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 02 — Corporate Introduction & Credibility */}
-      <section className="bg-white section-space">
-        <div className="container-editorial">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            <div className="lg:col-span-7" data-reveal>
-              <h2 className="display-section text-[#172524]">
-                Connecting international brands with Saudi shelves since 2018.
-              </h2>
-            </div>
-
-            <div className="lg:col-span-5 lg:pt-2 space-y-8" data-reveal>
-              <p className="body-editorial text-[#172524]/80">
-                Headquartered in Jeddah, Al FiFi Trading Company specialises in importing and
-                distributing internationally recognised confectionery and food products. Our
-                sourcing network, warehousing infrastructure and wholesale operations support
-                businesses across Saudi Arabia.
+            <div className="relative z-10 max-w-xl px-6 sm:px-12 md:px-14 py-14 md:py-16">
+              <span className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-soft-mint text-xs font-medium tracking-wider uppercase px-3.5 py-1.5 rounded-md mb-6 backdrop-blur-sm">
+                Jeddah Headquarters · Est. 2018
+              </span>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-tight text-white mb-5">
+                From Jeddah to your store.
+              </h1>
+              <p className="text-base md:text-lg text-white/90 leading-relaxed mb-8">
+                Al FiFi Trading Company imports and distributes internationally recognised
+                chocolates, confectionery and packaged foods across Saudi Arabia.
               </p>
-              <div>
-                <Link
-                  to="/about"
-                  className="inline-flex items-center justify-center px-6 py-3 text-[15px] font-medium rounded-[6px] border border-[#003B3B]/25 text-[#003B3B] hover:bg-[#003B3B] hover:text-white transition-colors duration-300"
-                >
-                  About Our Company
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Integrated Editorial Statistics (no cards, no dashboard grids) */}
-          <div
-            className="mt-20 pt-12 border-t border-[#172524]/12 grid grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12"
-            data-reveal
-          >
-            {HOME_STATS.map((stat) => (
-              <div key={stat.label} className="space-y-2">
-                <p className="text-[clamp(2.25rem,3.6vw,3.5rem)] font-light tracking-[-0.03em] text-[#003B3B] leading-none">
-                  {stat.value}
-                </p>
-                <p className="text-[14px] text-[#172524]/65 tracking-[0.01em]">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 03 — Immersive Product Collection (One featured category at a time) */}
-      <section
-        className="section-space transition-colors duration-700"
-        style={{ backgroundColor: activeCategory.surfaceTint }}
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
-      >
-        <div className="container-editorial">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end mb-14" data-reveal>
-            <div className="lg:col-span-6">
-              <h2
-                className={`display-section transition-colors duration-500 ${
-                  isDarkCategory ? 'text-white' : 'text-[#172524]'
-                }`}
-              >
-                A world of familiar favourites.
-              </h2>
-            </div>
-            <div className="lg:col-span-6">
-              <p
-                className={`body-editorial transition-colors duration-500 ${
-                  isDarkCategory ? 'text-[#DFF5F1]/85' : 'text-[#172524]/75'
-                }`}
-              >
-                Explore our selection of internationally recognised chocolates, confectionery and
-                packaged foods, carefully sourced for the Saudi market.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-            {/* Editorial Category Selector */}
-            <div className="lg:col-span-5 flex flex-col">
-              {PRODUCT_CATEGORIES.map((category, index) => {
-                const isActive = index === activeCategoryIdx;
-                return (
-                  <button
-                    key={category.id}
-                    type="button"
-                    onClick={() => setActiveCategoryIdx(index)}
-                    className={`group text-left py-6 border-b transition-all duration-300 ${
-                      isDarkCategory ? 'border-white/15' : 'border-[#172524]/12'
-                    } ${index === 0 ? (isDarkCategory ? 'border-t border-t-white/15' : 'border-t border-t-[#172524]/12') : ''}`}
-                  >
-                    <div className="flex items-baseline justify-between gap-4">
-                      <span
-                        className={`text-[clamp(1.35rem,2vw,1.9rem)] tracking-[-0.02em] transition-colors duration-300 ${
-                          isActive
-                            ? isDarkCategory
-                              ? 'text-white font-medium'
-                              : 'text-[#003B3B] font-medium'
-                            : isDarkCategory
-                              ? 'text-white/45 group-hover:text-white/80 font-normal'
-                              : 'text-[#172524]/45 group-hover:text-[#172524]/80 font-normal'
-                        }`}
-                      >
-                        {category.name}
-                      </span>
-                      <span
-                        className={`text-xs tracking-[0.12em] transition-opacity duration-300 ${
-                          isActive
-                            ? isDarkCategory
-                              ? 'text-[#DFF5F1] opacity-100'
-                              : 'text-[#009D9A] opacity-100'
-                            : 'opacity-0'
-                        }`}
-                      >
-                        0{index + 1}
-                      </span>
-                    </div>
-
-                    {isActive && (
-                      <p
-                        className={`mt-3 text-[15px] leading-[1.7] transition-colors duration-500 ${
-                          isDarkCategory ? 'text-[#DFF5F1]/80' : 'text-[#172524]/75'
-                        }`}
-                      >
-                        {category.shortDesc}
-                      </p>
-                    )}
-                  </button>
-                );
-              })}
-
-              <div className="mt-10">
+              <div className="flex flex-wrap items-center gap-4">
                 <Link
                   to="/products"
-                  className={`inline-flex items-center justify-center px-7 py-3.5 text-[15px] font-medium rounded-[6px] transition-colors duration-300 ${
-                    isDarkCategory
-                      ? 'bg-white text-[#002B2C] hover:bg-[#DFF5F1]'
-                      : 'bg-[#003B3B] text-white hover:bg-[#009D9A]'
-                  }`}
+                  className="inline-flex items-center justify-center bg-primary-accessible hover:bg-white hover:text-deep-petrol text-white text-sm font-medium px-7 py-3.5 rounded-lg transition-colors"
                 >
-                  Explore Our Portfolio
+                  Explore Our Products
+                </Link>
+                <Link
+                  to="/about"
+                  className="inline-flex items-center justify-center border border-white/35 bg-midnight-teal/30 hover:bg-white/15 text-white text-sm font-medium px-7 py-3.5 rounded-lg transition-colors backdrop-blur-sm"
+                >
+                  Discover Al FiFi
                 </Link>
               </div>
             </div>
+          </div>
 
-            {/* Oversized Cinematic Product Photography */}
-            <div className="lg:col-span-7">
-              <div className="image-zoom-frame relative aspect-[16/11] w-full overflow-hidden rounded-[8px] bg-[#002B2C]/10">
-                {PRODUCT_CATEGORIES.map((category, index) => (
-                  <img
-                    key={category.id}
-                    src={category.image}
-                    alt={category.name}
-                    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${
-                      index === activeCategoryIdx ? 'opacity-100 z-10' : 'opacity-0 z-0'
-                    }`}
-                    loading={index === 0 ? 'eager' : 'lazy'}
-                  />
-                ))}
+          {/* 5-Tile Quick Action Dock */}
+          <div className="relative z-20 -mt-8 mx-2 sm:mx-6 bg-white rounded-xl border border-border-subtle shadow-sm grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-border-subtle overflow-hidden">
+            <Link
+              to="/contact#enquiry-form"
+              className="p-5 hover:bg-slate-tint transition-colors flex items-center gap-3.5 group"
+            >
+              <span className="w-10 h-10 rounded-lg bg-soft-mint text-deep-petrol flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-xl" aria-hidden="true">
+                  request_quote
+                </span>
+              </span>
+              <div className="min-w-0">
+                <span className="block text-sm font-medium text-charcoal group-hover:text-deep-petrol truncate">
+                  Wholesale Quote
+                </span>
+                <span className="block text-xs text-charcoal-muted truncate">
+                  Request bulk pricing
+                </span>
               </div>
-            </div>
+            </Link>
+
+            <Link
+              to="/products"
+              className="p-5 hover:bg-slate-tint transition-colors flex items-center gap-3.5 group"
+            >
+              <span className="w-10 h-10 rounded-lg bg-soft-mint text-deep-petrol flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-xl" aria-hidden="true">
+                  inventory_2
+                </span>
+              </span>
+              <div className="min-w-0">
+                <span className="block text-sm font-medium text-charcoal group-hover:text-deep-petrol truncate">
+                  Product Portfolio
+                </span>
+                <span className="block text-xs text-charcoal-muted truncate">
+                  1,000+ active SKUs
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              to="/services"
+              className="p-5 hover:bg-slate-tint transition-colors flex items-center gap-3.5 group"
+            >
+              <span className="w-10 h-10 rounded-lg bg-soft-mint text-deep-petrol flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-xl" aria-hidden="true">
+                  local_shipping
+                </span>
+              </span>
+              <div className="min-w-0">
+                <span className="block text-sm font-medium text-charcoal group-hover:text-deep-petrol truncate">
+                  Van Sales Fleet
+                </span>
+                <span className="block text-xs text-charcoal-muted truncate">
+                  7+ active sales routes
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              to="/services"
+              className="p-5 hover:bg-slate-tint transition-colors flex items-center gap-3.5 group"
+            >
+              <span className="w-10 h-10 rounded-lg bg-soft-mint text-deep-petrol flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-xl" aria-hidden="true">
+                  warehouse
+                </span>
+              </span>
+              <div className="min-w-0">
+                <span className="block text-sm font-medium text-charcoal group-hover:text-deep-petrol truncate">
+                  Warehousing
+                </span>
+                <span className="block text-xs text-charcoal-muted truncate">
+                  6+ storage hubs
+                </span>
+              </div>
+            </Link>
+
+            <Link
+              to="/contact"
+              className="col-span-2 sm:col-span-1 p-5 hover:bg-slate-tint transition-colors flex items-center gap-3.5 group"
+            >
+              <span className="w-10 h-10 rounded-lg bg-soft-mint text-deep-petrol flex items-center justify-center shrink-0">
+                <span className="material-symbols-outlined text-xl" aria-hidden="true">
+                  location_on
+                </span>
+              </span>
+              <div className="min-w-0">
+                <span className="block text-sm font-medium text-charcoal group-hover:text-deep-petrol truncate">
+                  Jeddah HQ
+                </span>
+                <span className="block text-xs text-charcoal-muted truncate">
+                  Al Mahjar District
+                </span>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* SECTION 04 — International Brand Portfolio */}
-      <section className="bg-white section-space">
-        <div className="container-editorial">
-          <div className="max-w-2xl" data-reveal>
-            <h2 className="display-section text-[#172524]">Brands we distribute.</h2>
-            <p className="body-editorial text-[#172524]/75 mt-5">
-              Our portfolio brings together internationally recognised confectionery brands and
-              everyday favourites.
+      {/* Section 02: Our Services (3-Track Distribution Cards) */}
+      <section className="py-16 md:py-24 bg-slate-tint">
+        <div className="max-w-[1360px] mx-auto px-5 md:px-10">
+          <div className="max-w-2xl mb-12">
+            <p className="text-xs font-medium tracking-widest uppercase text-deep-petrol mb-3">
+              Our Services
+            </p>
+            <h2 className="text-3xl md:text-5xl font-medium tracking-tight text-charcoal mb-4">
+              Distribution services in Saudi Arabia, built around your shelves.
+            </h2>
+            <p className="text-base text-charcoal-muted">
+              Whether you operate a regional supermarket chain or a wholesale depot, our Jeddah
+              network keeps your confectionery stock moving.
             </p>
           </div>
 
-          {/* Clean logo field — no individual logo cards, no heavy borders */}
-          <div
-            className="mt-16 pt-14 border-t border-[#172524]/10 grid grid-cols-2 sm:grid-cols-4 gap-x-10 gap-y-14 items-center justify-items-center"
-            data-reveal
-          >
-            {PORTFOLIO_BRANDS.map((brand) => (
-              <div
-                key={brand.name}
-                className="flex items-center justify-center w-full py-2 opacity-90 hover:opacity-100 transition-opacity duration-300"
-                title={brand.name}
-              >
-                {brand.renderLogo()}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white rounded-2xl border border-border-subtle p-8 flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-soft-mint text-deep-petrol flex items-center justify-center mb-6">
+                  <span className="material-symbols-outlined text-2xl" aria-hidden="true">
+                    public
+                  </span>
+                </div>
+                <h3 className="text-2xl font-medium text-charcoal mb-3">International Sourcing</h3>
+                <p className="text-sm text-charcoal-muted leading-relaxed mb-6">
+                  Direct procurement from 25+ international suppliers across 9+ sourcing countries,
+                  ensuring authentic branded confectionery and competitive landed costs.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-8">
+                  <span className="text-xs bg-slate-tint text-deep-petrol px-3 py-1 rounded-md">
+                    Global Procurement
+                  </span>
+                  <span className="text-xs bg-slate-tint text-deep-petrol px-3 py-1 rounded-md">
+                    Customs Clearance
+                  </span>
+                </div>
               </div>
-            ))}
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-2 text-sm font-medium text-deep-petrol hover:text-fifi-teal transition-colors"
+              >
+                <span>View solutions</span>
+                <span className="material-symbols-outlined text-base" aria-hidden="true">
+                  east
+                </span>
+              </Link>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-border-subtle p-8 flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-soft-mint text-deep-petrol flex items-center justify-center mb-6">
+                  <span className="material-symbols-outlined text-2xl" aria-hidden="true">
+                    local_shipping
+                  </span>
+                </div>
+                <h3 className="text-2xl font-medium text-charcoal mb-3">Wholesale &amp; Van Sales</h3>
+                <p className="text-sm text-charcoal-muted leading-relaxed mb-6">
+                  Scheduled bulk wholesale supply and 7+ dedicated van-sales routes delivering
+                  directly to supermarkets, hypermarkets, and neighbourhood stores.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-8">
+                  <span className="text-xs bg-slate-tint text-deep-petrol px-3 py-1 rounded-md">
+                    Direct Store Delivery
+                  </span>
+                  <span className="text-xs bg-slate-tint text-deep-petrol px-3 py-1 rounded-md">
+                    Bulk Wholesale
+                  </span>
+                </div>
+              </div>
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-2 text-sm font-medium text-deep-petrol hover:text-fifi-teal transition-colors"
+              >
+                <span>View solutions</span>
+                <span className="material-symbols-outlined text-base" aria-hidden="true">
+                  east
+                </span>
+              </Link>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-border-subtle p-8 flex flex-col justify-between">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-soft-mint text-deep-petrol flex items-center justify-center mb-6">
+                  <span className="material-symbols-outlined text-2xl" aria-hidden="true">
+                    ac_unit
+                  </span>
+                </div>
+                <h3 className="text-2xl font-medium text-charcoal mb-3">Cold-Chain Warehousing</h3>
+                <p className="text-sm text-charcoal-muted leading-relaxed mb-6">
+                  Temperature-controlled storage across 6+ warehouses in Saudi Arabia, protecting
+                  fine chocolates and spreads from heat through every season.
+                </p>
+                <div className="flex flex-wrap gap-2 mb-8">
+                  <span className="text-xs bg-slate-tint text-deep-petrol px-3 py-1 rounded-md">
+                    Climate Control
+                  </span>
+                  <span className="text-xs bg-slate-tint text-deep-petrol px-3 py-1 rounded-md">
+                    6+ Warehouses
+                  </span>
+                </div>
+              </div>
+              <Link
+                to="/services"
+                className="inline-flex items-center gap-2 text-sm font-medium text-deep-petrol hover:text-fifi-teal transition-colors"
+              >
+                <span>View solutions</span>
+                <span className="material-symbols-outlined text-base" aria-hidden="true">
+                  east
+                </span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 05 — Global Sourcing and Distribution */}
-      <section className="bg-[#F8F7F3] section-space">
-        <div className="container-editorial">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <div className="lg:col-span-5 space-y-7" data-reveal>
-              <h2 className="display-section text-[#172524]">
-                Global sourcing.
-                <br />
-                Local expertise.
-              </h2>
-              <p className="body-editorial text-[#172524]/75">
-                Working with more than 25 international suppliers across nine or more countries, we
-                coordinate imports, warehousing and wholesale distribution from our headquarters in
-                Jeddah.
+      {/* Section 03: Why Al FiFi (Bento Grid) */}
+      <section className="py-16 md:py-24 bg-white">
+        <div className="max-w-[1360px] mx-auto px-5 md:px-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="max-w-2xl">
+              <p className="text-xs font-medium tracking-widest uppercase text-deep-petrol mb-3">
+                Why Al FiFi
               </p>
+              <h2 className="text-3xl md:text-5xl font-medium tracking-tight text-charcoal">
+                Built for scale, trusted across Saudi shelves.
+              </h2>
+            </div>
+            <p className="text-sm md:text-base text-charcoal-muted max-w-md">
+              Connecting international brands with Saudi retailers since 2018 through disciplined
+              port-to-shelf execution.
+            </p>
+          </div>
 
-              {/* Selected operational figures */}
-              <div className="pt-6 border-t border-[#172524]/12 grid grid-cols-2 gap-8">
-                {LOGISTICS_STATS.map((stat) => (
-                  <div key={stat.label}>
-                    <p className="text-[clamp(1.85rem,2.8vw,2.6rem)] font-light tracking-[-0.025em] text-[#003B3B] leading-none">
-                      {stat.value}
-                    </p>
-                    <p className="text-[14px] text-[#172524]/65 mt-1.5">{stat.label}</p>
-                  </div>
-                ))}
-              </div>
-
-              <div className="pt-2">
-                <Link
-                  to="/services"
-                  className="inline-flex items-center justify-center px-7 py-3.5 text-[15px] font-medium rounded-[6px] bg-[#003B3B] text-white hover:bg-[#009D9A] transition-colors duration-300"
-                >
-                  Discover Our Services
-                </Link>
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+            {/* Large Visual Bento Card */}
+            <div className="md:col-span-7 relative rounded-2xl overflow-hidden min-h-[340px] bg-midnight-teal text-white flex items-end">
+              <img
+                src={`${base}images/stitch/home/image_2.png`}
+                alt="Jeddah port and logistics operations"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-midnight-teal/95 via-midnight-teal/40 to-transparent" />
+              <div className="relative z-10 p-8">
+                <span className="inline-block text-xs font-medium tracking-wider uppercase bg-primary-accessible text-white px-3 py-1 rounded-md mb-3">
+                  Jeddah Gateway
+                </span>
+                <h3 className="text-2xl md:text-3xl font-medium mb-2">
+                  Global sourcing. Local expertise.
+                </h3>
+                <p className="text-sm text-soft-mint/90 max-w-lg">
+                  From container arrival at Jeddah Islamic Port to regional retail replenishment
+                  across 3+ major cities.
+                </p>
               </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-6" data-reveal>
-              <div className="image-zoom-frame aspect-[16/10] w-full overflow-hidden rounded-[8px]">
+            {/* Stacked Stat Cards */}
+            <div className="md:col-span-5 grid grid-cols-2 gap-6">
+              <div className="bg-deep-petrol text-white rounded-2xl p-6 flex flex-col justify-between">
+                <span className="text-xs tracking-wider uppercase text-soft-mint/70">
+                  Active SKUs
+                </span>
+                <div>
+                  <span className="text-3xl sm:text-4xl font-medium block mb-1 tabular-nums">
+                    1,000+
+                  </span>
+                  <span className="text-xs text-soft-mint/80">Branded food lines</span>
+                </div>
+              </div>
+              <div className="bg-soft-mint text-charcoal rounded-2xl p-6 flex flex-col justify-between">
+                <span className="text-xs tracking-wider uppercase text-deep-petrol">
+                  Containers
+                </span>
+                <div>
+                  <span className="text-4xl font-medium block mb-1 tabular-nums">125+</span>
+                  <span className="text-xs text-charcoal-muted">Delivered to Jeddah</span>
+                </div>
+              </div>
+              <div className="bg-slate-tint text-charcoal rounded-2xl border border-border-subtle p-6 flex flex-col justify-between">
+                <span className="text-xs tracking-wider uppercase text-charcoal-muted">
+                  Suppliers
+                </span>
+                <div>
+                  <span className="text-4xl font-medium text-deep-petrol block mb-1 tabular-nums">
+                    25+
+                  </span>
+                  <span className="text-xs text-charcoal-muted">Across 9+ countries</span>
+                </div>
+              </div>
+              <div className="bg-slate-tint text-charcoal rounded-2xl border border-border-subtle p-6 flex flex-col justify-between">
+                <span className="text-xs tracking-wider uppercase text-charcoal-muted">Team</span>
+                <div>
+                  <span className="text-4xl font-medium text-deep-petrol block mb-1 tabular-nums">
+                    50+
+                  </span>
+                  <span className="text-xs text-charcoal-muted">Distribution specialists</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 04: How It Works (4-Step Supply Chain) */}
+      <section className="py-16 md:py-24 bg-deep-petrol text-white">
+        <div className="max-w-[1360px] mx-auto px-5 md:px-10">
+          <div className="max-w-2xl mb-12">
+            <p className="text-xs font-medium tracking-widest uppercase text-teal-bright mb-3">
+              How It Works
+            </p>
+            <h2 className="text-3xl md:text-5xl font-medium tracking-tight mb-4">
+              From global port to Saudi shelf, in four steps.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="bg-midnight-teal/70 border border-white/10 rounded-2xl p-7">
+              <span className="inline-block text-xs font-medium tracking-wider uppercase text-teal-bright mb-4">
+                Step 01
+              </span>
+              <h3 className="text-xl font-medium mb-2">Global Sourcing</h3>
+              <p className="text-sm text-soft-mint/80 leading-relaxed">
+                We partner directly with leading European and international confectionery makers
+                across 9+ countries.
+              </p>
+            </div>
+            <div className="bg-midnight-teal/70 border border-white/10 rounded-2xl p-7">
+              <span className="inline-block text-xs font-medium tracking-wider uppercase text-teal-bright mb-4">
+                Step 02
+              </span>
+              <h3 className="text-xl font-medium mb-2">Port &amp; Clearance</h3>
+              <p className="text-sm text-soft-mint/80 leading-relaxed">
+                Seamless import documentation, SFDA compliance, and container clearance into Jeddah.
+              </p>
+            </div>
+            <div className="bg-midnight-teal/70 border border-white/10 rounded-2xl p-7">
+              <span className="inline-block text-xs font-medium tracking-wider uppercase text-teal-bright mb-4">
+                Step 03
+              </span>
+              <h3 className="text-xl font-medium mb-2">Climate Storage</h3>
+              <p className="text-sm text-soft-mint/80 leading-relaxed">
+                Inventory is managed across 6+ temperature-controlled warehouses for peak
+                freshness.
+              </p>
+            </div>
+            <div className="bg-midnight-teal/70 border border-white/10 rounded-2xl p-7">
+              <span className="inline-block text-xs font-medium tracking-wider uppercase text-teal-bright mb-4">
+                Step 04
+              </span>
+              <h3 className="text-xl font-medium mb-2">Fleet Delivery</h3>
+              <p className="text-sm text-soft-mint/80 leading-relaxed">
+                Direct van sales and wholesale dispatch to supermarkets and retailers across Saudi
+                Arabia.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 05: Interactive Product Collection & Brand Portfolio */}
+      <section className="py-16 md:py-24 bg-warm-ivory">
+        <div className="max-w-[1360px] mx-auto px-5 md:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-20">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-medium tracking-widest uppercase text-deep-petrol mb-3">
+                Product Portfolio
+              </p>
+              <h2 className="text-3xl md:text-5xl font-medium tracking-tight text-charcoal mb-6">
+                A world of familiar favourites.
+              </h2>
+
+              <div className="flex flex-col gap-2 mb-6" role="tablist" aria-label="Product Categories">
+                {CATEGORY_TABS.map((cat) => {
+                  const isActive = cat.key === activeCat;
+                  return (
+                    <button
+                      key={cat.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => handleSelectCat(cat.key)}
+                      className={`text-left px-5 py-3.5 rounded-xl border font-medium flex items-center justify-between transition-colors ${
+                        isActive
+                          ? 'bg-white border-fifi-teal text-charcoal'
+                          : 'bg-transparent border-border-subtle text-charcoal-muted hover:bg-white'
+                      }`}
+                    >
+                      <span>{cat.label}</span>
+                      <span
+                        className={`material-symbols-outlined text-fifi-teal text-lg transition-opacity ${
+                          isActive ? 'opacity-100' : 'opacity-0'
+                        }`}
+                        aria-hidden="true"
+                      >
+                        east
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="text-sm text-charcoal-muted leading-relaxed mb-6">{currentCat.desc}</p>
+
+              <Link
+                to="/products"
+                className="inline-flex items-center justify-center bg-deep-petrol hover:bg-midnight-teal text-white text-sm font-medium px-6 py-3 rounded-lg transition-colors"
+              >
+                Explore Full Portfolio
+              </Link>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="rounded-2xl overflow-hidden border border-border-subtle bg-white aspect-[4/3]">
                 <img
-                  src={`${import.meta.env.BASE_URL}images/jeddah-port.jpg`}
-                  alt="Jeddah Islamic Port shipping containers and Red Sea logistics gateway"
-                  className="w-full h-full object-cover"
-                  loading="lazy"
+                  src={`${base}${currentCat.img}`}
+                  alt={currentCat.alt}
+                  className={`w-full h-full object-cover transition-opacity duration-300 ${
+                    imgFading ? 'opacity-25' : 'opacity-100'
+                  }`}
                 />
               </div>
-
-              {/* Minimal Editorial Route Strip */}
-              <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-[#172524]/12 text-[13px] text-[#172524]/70">
-                <span>9+ International Sourcing Markets</span>
-                <span className="h-[1px] flex-1 bg-[#172524]/15 hidden sm:block" />
-                <span>Jeddah Islamic Port</span>
-                <span className="h-[1px] flex-1 bg-[#172524]/15 hidden sm:block" />
-                <span className="text-[#003B3B] font-medium">6+ Warehouses &amp; Saudi Retail</span>
-              </div>
             </div>
+          </div>
+
+          {/* Authentic Brand Logos Strip */}
+          <div className="bg-white rounded-2xl border border-border-subtle p-8 md:p-10">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+              <h3 className="text-2xl font-medium text-charcoal">Brands we distribute</h3>
+              <span className="text-xs tracking-wider uppercase text-charcoal-muted">
+                50+ Branded Products
+              </span>
+            </div>
+            <BrandLogosGrid />
           </div>
         </div>
       </section>
 
-      {/* SECTION 06 — Enquiry Closing */}
-      <EnquiryClosing />
+      {/* Section 06: Closing Wholesale CTA */}
+      <section className="py-16 md:py-20 bg-white">
+        <div className="max-w-[1360px] mx-auto px-5 md:px-10">
+          <div className="bg-soft-mint rounded-2xl p-8 md:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl md:text-4xl font-medium text-charcoal mb-3">
+                Ready to stock international favourites?
+              </h2>
+              <p className="text-base text-charcoal-muted">
+                Connect with our Jeddah commercial desk for wholesale pricing, retail distribution,
+                or international supplier partnerships.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <Link
+                to="/contact#enquiry-form"
+                className="inline-flex items-center justify-center bg-deep-petrol hover:bg-midnight-teal text-white text-sm font-medium px-8 py-4 rounded-lg transition-colors"
+              >
+                Request a Wholesale Quote
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };
