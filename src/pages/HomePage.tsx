@@ -167,7 +167,81 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Section 02: Our Services (3-Track Distribution Cards) */}
+      {/* Section 02: Product Portfolio 4-Card Grid & Brand Portfolio */}
+      <section className="py-16 md:py-24 bg-warm-ivory">
+        <div className="max-w-[1360px] mx-auto px-5 md:px-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="max-w-2xl">
+              <p className="text-xs font-medium tracking-widest uppercase text-deep-petrol mb-3">
+                Product Portfolio
+              </p>
+              <h2 className="text-3xl md:text-5xl font-medium tracking-tight text-charcoal">
+                A world of familiar favourites.
+              </h2>
+            </div>
+            <Link
+              to="/products"
+              className="inline-flex items-center gap-2 bg-deep-petrol hover:bg-midnight-teal text-white text-sm font-medium px-6 py-3 rounded-lg transition-colors self-start md:self-auto"
+            >
+              <span>Explore Full Portfolio</span>
+              <span className="material-symbols-outlined text-base" aria-hidden="true">
+                east
+              </span>
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            {PRODUCT_PORTFOLIO_CARDS.map((card) => (
+              <Link
+                key={card.id}
+                to={`/products#${card.id}`}
+                className="group bg-white rounded-2xl border border-border-subtle overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+              >
+                <div className="aspect-[4/5] overflow-hidden bg-slate-tint relative">
+                  <img
+                    src={`${base}${card.img}`}
+                    alt={card.alt}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm text-deep-petrol text-xs font-medium px-3 py-1 rounded-md">
+                    {card.skuBadge}
+                  </span>
+                </div>
+                <div className="p-6 flex-1 flex flex-col justify-between gap-3">
+                  <div>
+                    <h3 className="text-xl font-medium text-charcoal mb-1.5 group-hover:text-deep-petrol transition-colors">
+                      {card.title}
+                    </h3>
+                    <p className="text-sm text-on-surface-variant leading-relaxed">{card.desc}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-deep-petrol pt-2">
+                    View range{' '}
+                    <span
+                      className="material-symbols-outlined text-base transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    >
+                      east
+                    </span>
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+
+          {/* Authentic Brand Logos Strip */}
+          <div className="bg-white rounded-2xl border border-border-subtle p-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <h3 className="text-lg font-medium text-charcoal">Brands we distribute</h3>
+              <span className="text-xs tracking-wider uppercase text-on-surface-variant">
+                50+ Branded Products
+              </span>
+            </div>
+            <BrandLogosGrid compact />
+          </div>
+        </div>
+      </section>
+
+      {/* Section 03: Our Services (3-Track Distribution Cards) */}
       <section className="py-16 md:py-24 bg-slate-tint">
         <div className="max-w-[1360px] mx-auto px-5 md:px-10">
           <div className="max-w-2xl mb-12">
@@ -399,80 +473,6 @@ export const HomePage: React.FC = () => {
                 Arabia.
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 05: Product Portfolio 4-Card Grid & Brand Portfolio */}
-      <section className="py-16 md:py-24 bg-warm-ivory">
-        <div className="max-w-[1360px] mx-auto px-5 md:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div className="max-w-2xl">
-              <p className="text-xs font-medium tracking-widest uppercase text-deep-petrol mb-3">
-                Product Portfolio
-              </p>
-              <h2 className="text-3xl md:text-5xl font-medium tracking-tight text-charcoal">
-                A world of familiar favourites.
-              </h2>
-            </div>
-            <Link
-              to="/products"
-              className="inline-flex items-center gap-2 bg-deep-petrol hover:bg-midnight-teal text-white text-sm font-medium px-6 py-3 rounded-lg transition-colors self-start md:self-auto"
-            >
-              <span>Explore Full Portfolio</span>
-              <span className="material-symbols-outlined text-base" aria-hidden="true">
-                east
-              </span>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-            {PRODUCT_PORTFOLIO_CARDS.map((card) => (
-              <Link
-                key={card.id}
-                to={`/products#${card.id}`}
-                className="group bg-white rounded-2xl border border-border-subtle overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-              >
-                <div className="aspect-[4/5] overflow-hidden bg-slate-tint relative">
-                  <img
-                    src={`${base}${card.img}`}
-                    alt={card.alt}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm text-deep-petrol text-xs font-medium px-3 py-1 rounded-md">
-                    {card.skuBadge}
-                  </span>
-                </div>
-                <div className="p-6 flex-1 flex flex-col justify-between gap-3">
-                  <div>
-                    <h3 className="text-xl font-medium text-charcoal mb-1.5 group-hover:text-deep-petrol transition-colors">
-                      {card.title}
-                    </h3>
-                    <p className="text-sm text-on-surface-variant leading-relaxed">{card.desc}</p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-deep-petrol pt-2">
-                    View range{' '}
-                    <span
-                      className="material-symbols-outlined text-base transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    >
-                      east
-                    </span>
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-
-          {/* Authentic Brand Logos Strip */}
-          <div className="bg-white rounded-2xl border border-border-subtle p-8">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-              <h3 className="text-lg font-medium text-charcoal">Brands we distribute</h3>
-              <span className="text-xs tracking-wider uppercase text-on-surface-variant">
-                50+ Branded Products
-              </span>
-            </div>
-            <BrandLogosGrid compact />
           </div>
         </div>
       </section>
