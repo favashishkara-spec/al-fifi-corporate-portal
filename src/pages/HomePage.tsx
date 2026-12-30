@@ -1,65 +1,48 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { BrandLogosGrid } from '../components/BrandLogosGrid';
 import { useStitchReveal } from '../hooks/useStitchReveal';
 
-type CategoryKey = 'chocolates' | 'biscuits' | 'snacks' | 'spreads';
-
-const CATEGORY_TABS: {
-  key: CategoryKey;
-  label: string;
-  img: string;
-  alt: string;
-  desc: string;
-}[] = [
+const PRODUCT_PORTFOLIO_CARDS = [
   {
-    key: 'chocolates',
-    label: 'Chocolates & Sweets',
+    id: 'chocolates',
+    skuBadge: '400+ SKUs',
+    title: 'Chocolates & Sweets',
+    desc: 'Fine bars, boxed pralines, and seasonal gifting assortments.',
     img: 'images/stitch/products/image_1.png',
-    alt: 'Chocolates and Sweets wholesale collection',
-    desc: 'Fine milk and dark chocolate bars, boxed pralines, and seasonal gifting assortments from leading European and global confectionery houses.',
+    alt: 'Chocolates and Sweets',
   },
   {
-    key: 'biscuits',
-    label: 'Biscuits & Wafers',
+    id: 'biscuits',
+    skuBadge: '250+ SKUs',
+    title: 'Biscuits & Wafers',
+    desc: 'European butter biscuits, layered wafers, and family packs.',
     img: 'images/stitch/products/image_2.png',
-    alt: 'Biscuits and Wafers wholesale collection',
-    desc: 'Crisp European butter biscuits, layered hazelnut wafers, and family-pack sweet baked goods tailored for Saudi supermarkets.',
+    alt: 'Biscuits and Wafers',
   },
   {
-    key: 'snacks',
-    label: 'Savoury Snacks',
+    id: 'snacks',
+    skuBadge: '200+ SKUs',
+    title: 'Savoury Snacks',
+    desc: 'Crisps, baked crackers, and impulse convenience packs.',
     img: 'images/stitch/products/image_3.png',
-    alt: 'Savoury Snacks wholesale collection',
-    desc: 'Internationally popular savoury crisps, baked crackers, and impulse-ready convenience snacks for modern retail and minimarkets.',
+    alt: 'Savoury Snacks',
   },
   {
-    key: 'spreads',
-    label: 'Chocolate Spreads',
+    id: 'spreads',
+    skuBadge: '150+ SKUs',
+    title: 'Chocolate Spreads',
+    desc: 'Hazelnut-cocoa spreads and pantry jars in wholesale cases.',
     img: 'images/stitch/products/image_4.png',
-    alt: 'Chocolate Spreads wholesale collection',
-    desc: 'Silky hazelnut-cocoa spreads, duo-swirl jars, and breakfast pantry staples supplied in retail and wholesale case quantities.',
+    alt: 'Chocolate Spreads',
   },
 ];
 
 export const HomePage: React.FC = () => {
   const pageRef = useRef<HTMLDivElement>(null);
-  const [activeCat, setActiveCat] = useState<CategoryKey>('chocolates');
-  const [imgFading, setImgFading] = useState(false);
-
   useStitchReveal(pageRef, true);
 
   const base = import.meta.env.BASE_URL;
-  const currentCat = CATEGORY_TABS.find((c) => c.key === activeCat) ?? CATEGORY_TABS[0];
-
-  const handleSelectCat = (key: CategoryKey) => {
-    if (key === activeCat) return;
-    setImgFading(true);
-    setTimeout(() => {
-      setActiveCat(key);
-      setImgFading(false);
-    }, 160);
-  };
 
   return (
     <div ref={pageRef}>
@@ -442,80 +425,76 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Section 05: Interactive Product Collection & Brand Portfolio */}
+      {/* Section 05: Product Portfolio 4-Card Grid & Brand Portfolio */}
       <section className="py-16 md:py-24 bg-warm-ivory">
         <div className="max-w-[1360px] mx-auto px-5 md:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-20">
-            <div className="lg:col-span-5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div className="max-w-2xl">
               <p className="text-xs font-medium tracking-widest uppercase text-deep-petrol mb-3">
                 Product Portfolio
               </p>
-              <h2 className="text-3xl md:text-5xl font-medium tracking-tight text-charcoal mb-6">
+              <h2 className="text-3xl md:text-5xl font-medium tracking-tight text-charcoal">
                 A world of familiar favourites.
               </h2>
+            </div>
+            <Link
+              to="/products"
+              className="inline-flex items-center gap-2 bg-deep-petrol hover:bg-midnight-teal text-white text-sm font-medium px-6 py-3 rounded-lg transition-colors self-start md:self-auto"
+            >
+              <span>Explore Full Portfolio</span>
+              <span className="material-symbols-outlined text-base" aria-hidden="true">
+                east
+              </span>
+            </Link>
+          </div>
 
-              <div className="flex flex-col gap-2 mb-6" role="tablist" aria-label="Product Categories">
-                {CATEGORY_TABS.map((cat) => {
-                  const isActive = cat.key === activeCat;
-                  return (
-                    <button
-                      key={cat.key}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      onClick={() => handleSelectCat(cat.key)}
-                      className={`text-left px-5 py-3.5 rounded-xl border font-medium flex items-center justify-between transition-colors ${
-                        isActive
-                          ? 'bg-white border-fifi-teal text-charcoal'
-                          : 'bg-transparent border-border-subtle text-charcoal-muted hover:bg-white'
-                      }`}
-                    >
-                      <span>{cat.label}</span>
-                      <span
-                        className={`material-symbols-outlined text-fifi-teal text-lg transition-opacity ${
-                          isActive ? 'opacity-100' : 'opacity-0'
-                        }`}
-                        aria-hidden="true"
-                      >
-                        east
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-
-              <p className="text-sm text-charcoal-muted leading-relaxed mb-6">{currentCat.desc}</p>
-
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            {PRODUCT_PORTFOLIO_CARDS.map((card) => (
               <Link
-                to="/products"
-                className="inline-flex items-center justify-center bg-deep-petrol hover:bg-midnight-teal text-white text-sm font-medium px-6 py-3 rounded-lg transition-colors"
+                key={card.id}
+                to={`/products#${card.id}`}
+                className="group bg-white rounded-2xl border border-border-subtle overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
               >
-                Explore Full Portfolio
+                <div className="aspect-[4/5] overflow-hidden bg-slate-tint relative">
+                  <img
+                    src={`${base}${card.img}`}
+                    alt={card.alt}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm text-deep-petrol text-xs font-medium px-3 py-1 rounded-md">
+                    {card.skuBadge}
+                  </span>
+                </div>
+                <div className="p-6 flex-1 flex flex-col justify-between gap-3">
+                  <div>
+                    <h3 className="text-xl font-medium text-charcoal mb-1.5 group-hover:text-deep-petrol transition-colors">
+                      {card.title}
+                    </h3>
+                    <p className="text-sm text-on-surface-variant leading-relaxed">{card.desc}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-deep-petrol pt-2">
+                    View range{' '}
+                    <span
+                      className="material-symbols-outlined text-base transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    >
+                      east
+                    </span>
+                  </span>
+                </div>
               </Link>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="rounded-2xl overflow-hidden border border-border-subtle bg-white aspect-[4/3]">
-                <img
-                  src={`${base}${currentCat.img}`}
-                  alt={currentCat.alt}
-                  className={`w-full h-full object-cover transition-opacity duration-300 ${
-                    imgFading ? 'opacity-25' : 'opacity-100'
-                  }`}
-                />
-              </div>
-            </div>
+            ))}
           </div>
 
           {/* Authentic Brand Logos Strip */}
-          <div className="bg-white rounded-2xl border border-border-subtle p-8 md:p-10">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-              <h3 className="text-2xl font-medium text-charcoal">Brands we distribute</h3>
-              <span className="text-xs tracking-wider uppercase text-charcoal-muted">
+          <div className="bg-white rounded-2xl border border-border-subtle p-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <h3 className="text-lg font-medium text-charcoal">Brands we distribute</h3>
+              <span className="text-xs tracking-wider uppercase text-on-surface-variant">
                 50+ Branded Products
               </span>
             </div>
-            <BrandLogosGrid />
+            <BrandLogosGrid compact />
           </div>
         </div>
       </section>
