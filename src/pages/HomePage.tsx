@@ -79,7 +79,7 @@ export const HomePage: React.FC = () => {
   return (
     <div ref={pageRef}>
       {/* SECTION 01 — Cinematic Hero (Seamless Panorama, Van Right-Bottom) */}
-      <section className="relative min-h-[90vh] flex items-end bg-[#002B2C] text-white overflow-hidden">
+      <section className="relative min-h-screen flex items-end bg-[#002B2C] text-white overflow-hidden">
         <div className="absolute inset-0">
           <img
             ref={heroImgRef}
