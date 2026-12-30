@@ -34,6 +34,11 @@ export const Header: React.FC = () => {
           scrolled ? 'shadow-md' : ''
         }`}
       >
+        <div
+          id="scroll-progress"
+          aria-hidden="true"
+          className="absolute bottom-0 left-0 right-0 h-[2px] bg-fifi-teal origin-left scale-x-0 pointer-events-none"
+        />
         <div className="max-w-[1360px] mx-auto px-5 md:px-10 h-20 flex items-center justify-between gap-6">
           <Link
             to="/"
