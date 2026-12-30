@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    color: #172524;
+    background-color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Optical typography scales */
+  .display-hero {
+    font-size: clamp(2.85rem, 6.2vw, 5.75rem);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.032em;
+  }
+
+  .display-section {
+    font-size: clamp(2.125rem, 4.1vw, 3.85rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .display-secondary {
+    font-size: clamp(1.5rem, 2.3vw, 2.2rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  .body-editorial {
+    font-size: clamp(1rem, 1.05vw, 1.15rem);
+    font-weight: 400;
+    line-height: 1.72;
+  }
+
+  .label-editorial {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+}
+
+.container-editorial {
+  width: 100%;
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1.25rem, 6.5vw, 6rem);
+  padding-right: clamp(1.25rem, 6.5vw, 6rem);
+}
+
+.section-space {
+  padding-top: clamp(5rem, 9vw, 9.5rem);
+  padding-bottom: clamp(5rem, 9vw, 9.5rem);
+}
+
+/* Subtle image zoom hover */
+.image-zoom-frame img {
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.image-zoom-frame:hover img {
+  transform: scale(1.03);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
