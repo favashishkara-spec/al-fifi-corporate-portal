@@ -78,29 +78,28 @@ export const HomePage: React.FC = () => {
 
   return (
     <div ref={pageRef}>
-      {/* SECTION 01 — Cinematic Hero (Brochure Page 1 Composition) */}
+      {/* SECTION 01 — Cinematic Hero (Seamless Panorama, Van Right-Bottom) */}
       <section className="relative min-h-[90vh] flex items-end bg-[#002B2C] text-white overflow-hidden">
-        <div className="absolute inset-0 lg:left-[28%]">
+        <div className="absolute inset-0">
           <img
             ref={heroImgRef}
-            src={`${import.meta.env.BASE_URL}images/hero-van-branded.jpg`}
+            src={`${import.meta.env.BASE_URL}images/hero-van-panorama.jpg`}
             alt="Al FiFi Trading Company branded teal distribution vehicle at Jeddah logistics warehouse"
-            className="w-full h-full object-cover object-[55%_center] scale-[1.01]"
+            className="w-full h-full object-cover object-[82%_bottom] lg:object-right-bottom scale-[1.01]"
           />
-          {/* Smooth blend from solid #002B2C on the left into the bright branded van on the right */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#002B2C] via-[#002B2C]/65 via-25% to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#002B2C]/85 via-transparent to-[#002B2C]/35" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#002B2C]/80 via-[#002B2C]/30 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#002B2C]/65 via-transparent to-[#002B2C]/25" />
         </div>
 
         <div className="relative z-10 container-editorial pt-36 pb-16 lg:pb-24">
-          <div className="max-w-lg lg:max-w-[460px]">
+          <div className="max-w-2xl">
             <h1 className="hero-stagger display-hero text-white">
               From Jeddah
               <br />
               to your store.
             </h1>
 
-            <p className="hero-stagger body-editorial text-[#DFF5F1]/90 mt-6 max-w-xl">
+            <p className="hero-stagger body-editorial text-[#DFF5F1]/90 mt-6 max-w-md">
               Al FiFi Trading Company imports and distributes premium chocolates, confectionery
               and packaged foods for retailers and wholesalers across Saudi Arabia.
             </p>
