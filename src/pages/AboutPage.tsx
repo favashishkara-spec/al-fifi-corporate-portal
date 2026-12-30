@@ -128,7 +128,7 @@ export const AboutPage: React.FC = () => {
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-[1360px] mx-auto px-5 md:px-10 flex flex-col gap-16 md:gap-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7">
+            <div className="lg:col-span-6">
               <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-border-subtle bg-slate-tint">
                 <img
                   src={`${base}images/stitch/about/image_2.png`}
@@ -137,7 +137,7 @@ export const AboutPage: React.FC = () => {
                 />
               </div>
             </div>
-            <div className="lg:col-span-5 flex flex-col gap-4">
+            <div className="lg:col-span-6 flex flex-col gap-4">
               <p className="text-xs font-medium tracking-widest uppercase text-deep-petrol">
                 Warehousing &amp; Imports
               </p>
@@ -153,7 +153,7 @@ export const AboutPage: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 flex flex-col gap-4 order-2 lg:order-1">
+            <div className="lg:col-span-6 flex flex-col gap-4 order-2 lg:order-1">
               <p className="text-xs font-medium tracking-widest uppercase text-deep-petrol">
                 Fleet &amp; Retail
               </p>
@@ -166,8 +166,8 @@ export const AboutPage: React.FC = () => {
                 flagship retail outlet in Jeddah.
               </p>
             </div>
-            <div className="lg:col-span-7 order-1 lg:order-2">
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden border border-border-subtle bg-slate-tint">
+            <div className="lg:col-span-6 order-1 lg:order-2">
+              <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-border-subtle bg-slate-tint">
                 <img
                   src={`${base}images/stitch/about/image_3.png`}
                   alt="Modern supermarket confectionery shelving stocked by Al FiFi"
