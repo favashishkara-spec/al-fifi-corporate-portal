@@ -498,23 +498,31 @@ export const HomePage: React.FC = () => {
       {/* Section 06: Closing Wholesale CTA */}
       <section className="py-16 md:py-20 bg-white">
         <div className="max-w-[1360px] mx-auto px-5 md:px-10">
-          <div className="bg-soft-mint rounded-2xl p-8 md:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="max-w-2xl">
+          <div className="bg-soft-mint rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-7 p-8 md:p-14 flex flex-col justify-center items-start">
+              <p className="text-xs font-medium tracking-widest uppercase text-deep-petrol mb-3">
+                Wholesale Desk
+              </p>
               <h2 className="text-3xl md:text-4xl font-medium text-charcoal mb-3">
                 Ready to stock international favourites?
               </h2>
-              <p className="text-base text-charcoal-muted">
+              <p className="text-base text-charcoal-muted mb-8 max-w-xl">
                 Connect with our Jeddah commercial desk for wholesale pricing, retail distribution,
                 or international supplier partnerships.
               </p>
-            </div>
-            <div className="shrink-0">
               <Link
                 to="/contact#enquiry-form"
                 className="inline-flex items-center justify-center bg-deep-petrol hover:bg-midnight-teal text-white text-sm font-medium px-8 py-4 rounded-lg transition-colors"
               >
                 Request a Wholesale Quote
               </Link>
+            </div>
+            <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-full bg-midnight-teal">
+              <img
+                src={`${base}images/stitch/about/image_1.png`}
+                alt="Jeddah commercial skyline at twilight"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
             </div>
           </div>
         </div>
