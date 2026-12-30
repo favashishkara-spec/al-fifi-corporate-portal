@@ -201,7 +201,7 @@ export const HomePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
                 icon: 'public',
@@ -230,50 +230,46 @@ export const HomePage: React.FC = () => {
             ].map((srv) => (
               <div
                 key={srv.title}
-                className="bg-white rounded-2xl border border-border-subtle p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center fifi-card-lift"
+                className="bg-white rounded-2xl border border-border-subtle overflow-hidden flex flex-col justify-between fifi-card-lift"
               >
-                <div className="lg:col-span-7 flex flex-col gap-4 order-2 lg:order-1">
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-xl bg-soft-mint text-deep-petrol flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined text-xl" aria-hidden="true">
-                        {srv.icon}
-                      </span>
-                    </div>
-                    <h3 className="text-2xl font-medium text-charcoal">{srv.title}</h3>
-                  </div>
-                  <p className="text-sm md:text-base text-charcoal-muted leading-relaxed">
-                    {srv.desc}
-                  </p>
-                  <div className="flex flex-wrap items-center gap-2 pt-1">
-                    {srv.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-xs bg-slate-tint text-deep-petrol px-3 py-1 rounded-md"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="pt-2">
-                    <Link
-                      to="/services"
-                      className="inline-flex items-center gap-2 text-sm font-medium text-deep-petrol hover:text-fifi-teal transition-colors"
-                    >
-                      <span>View solutions</span>
-                      <span className="material-symbols-outlined text-base" aria-hidden="true">
-                        east
-                      </span>
-                    </Link>
-                  </div>
-                </div>
-                <div className="lg:col-span-5 order-1 lg:order-2">
-                  <div className="aspect-[16/10] rounded-xl overflow-hidden bg-midnight-teal border border-border-subtle">
+                <div>
+                  <div className="relative aspect-[16/10] bg-midnight-teal overflow-hidden">
                     <img
                       src={`${base}${srv.img}`}
                       alt={srv.alt}
                       className="w-full h-full object-cover"
                     />
+                    <span className="absolute top-3 left-3 w-9 h-9 rounded-lg bg-white/95 backdrop-blur-sm text-deep-petrol flex items-center justify-center shadow-sm">
+                      <span className="material-symbols-outlined text-lg" aria-hidden="true">
+                        {srv.icon}
+                      </span>
+                    </span>
                   </div>
+                  <div className="p-7 pb-0">
+                    <h3 className="text-2xl font-medium text-charcoal mb-3">{srv.title}</h3>
+                    <p className="text-sm text-charcoal-muted leading-relaxed mb-6">{srv.desc}</p>
+                    <div className="flex flex-wrap gap-2 mb-7">
+                      {srv.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-xs bg-slate-tint text-deep-petrol px-3 py-1 rounded-md"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className="px-7 pb-7">
+                  <Link
+                    to="/services"
+                    className="inline-flex items-center gap-2 text-sm font-medium text-deep-petrol hover:text-fifi-teal transition-colors"
+                  >
+                    <span>View solutions</span>
+                    <span className="material-symbols-outlined text-base" aria-hidden="true">
+                      east
+                    </span>
+                  </Link>
                 </div>
               </div>
             ))}
