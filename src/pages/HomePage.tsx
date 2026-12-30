@@ -165,7 +165,7 @@ export const HomePage: React.FC = () => {
 
             <Link
               to="/contact"
-              className="col-span-2 sm:col-span-1 p-5 hover:bg-slate-tint transition-colors flex items-center gap-3.5 group"
+              className="hidden sm:flex p-5 hover:bg-slate-tint transition-colors items-center gap-3.5 group"
             >
               <span className="w-10 h-10 rounded-lg bg-soft-mint text-deep-petrol flex items-center justify-center shrink-0">
                 <span className="material-symbols-outlined text-xl" aria-hidden="true">
