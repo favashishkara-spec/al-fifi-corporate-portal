@@ -85,8 +85,8 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* 5-Tile Quick Action Dock */}
-          <div className="relative z-20 -mt-8 mx-2 sm:mx-6 bg-white rounded-xl border border-border-subtle shadow-sm grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-border-subtle overflow-hidden">
+          {/* 4-Tile Quick Action Dock */}
+          <div className="relative z-20 -mt-8 mx-2 sm:mx-6 bg-white rounded-xl border border-border-subtle shadow-sm grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border-subtle overflow-hidden">
             <Link
               to="/contact#enquiry-form"
               className="p-5 hover:bg-slate-tint transition-colors flex items-center gap-3.5 group"
@@ -159,25 +159,6 @@ export const HomePage: React.FC = () => {
                 </span>
                 <span className="block text-xs text-charcoal-muted truncate">
                   6+ storage hubs
-                </span>
-              </div>
-            </Link>
-
-            <Link
-              to="/contact"
-              className="hidden sm:flex p-5 hover:bg-slate-tint transition-colors items-center gap-3.5 group"
-            >
-              <span className="w-10 h-10 rounded-lg bg-soft-mint text-deep-petrol flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-xl" aria-hidden="true">
-                  location_on
-                </span>
-              </span>
-              <div className="min-w-0">
-                <span className="block text-sm font-medium text-charcoal group-hover:text-deep-petrol truncate">
-                  Jeddah HQ
-                </span>
-                <span className="block text-xs text-charcoal-muted truncate">
-                  Al Mahjar District
                 </span>
               </div>
             </Link>
