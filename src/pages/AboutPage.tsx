@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { ClosingCtaSection } from '../components/ClosingCtaSection';
 import { useStitchReveal } from '../hooks/useStitchReveal';
 
 const COMPANY_NUMBERS = [
@@ -204,20 +204,16 @@ export const AboutPage: React.FC = () => {
               </div>
             ))}
           </div>
-
-          <div className="mt-12 pt-10 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-            <p className="text-lg text-soft-mint/90 max-w-xl">
-              Ready to partner with an established Jeddah-based FMCG distributor?
-            </p>
-            <Link
-              to="/contact#enquiry-form"
-              className="inline-flex items-center justify-center bg-primary hover:bg-white hover:text-deep-petrol text-white text-sm font-medium px-8 py-3.5 rounded-lg transition-colors shrink-0"
-            >
-              Start a Business Enquiry
-            </Link>
-          </div>
         </div>
       </section>
+
+      <ClosingCtaSection
+        eyebrow="Business Enquiry"
+        title="Ready to partner with an established Jeddah-based FMCG distributor?"
+        description="Connect with our Jeddah commercial team for wholesale distribution, retail partnerships, or supplier enquiries across Saudi Arabia."
+        primaryLabel="Start a Business Enquiry"
+        primaryTo="/contact#enquiry-form"
+      />
     </div>
   );
 };

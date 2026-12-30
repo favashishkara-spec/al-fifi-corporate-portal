@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { ClosingCtaSection } from '../components/ClosingCtaSection';
 import { useStitchReveal } from '../hooks/useStitchReveal';
 
 const FEATURED_DIVISIONS = [
@@ -199,42 +199,14 @@ export const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Supplier Partnership Section */}
-      <section className="py-16 md:py-24 bg-deep-petrol text-white">
-        <div className="max-w-[1360px] mx-auto px-5 md:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 flex flex-col gap-5">
-              <p className="text-xs font-medium tracking-widest uppercase text-teal-bright">
-                Supplier Partnerships
-              </p>
-              <h2 className="text-3xl md:text-5xl font-medium tracking-tight text-white">
-                Bring your brand to Saudi Arabia.
-              </h2>
-              <p className="text-base md:text-lg text-soft-mint/85 max-w-2xl leading-relaxed">
-                We partner with international confectionery and packaged food manufacturers seeking
-                an established, financially sound import and distribution partner in the Kingdom.
-              </p>
-              <div className="pt-2">
-                <Link
-                  to="/contact?enquiry=Supplier+Partnership#enquiry-form"
-                  className="inline-flex items-center justify-center bg-primary hover:bg-white hover:text-deep-petrol text-white text-sm font-medium px-8 py-4 rounded-lg transition-colors"
-                >
-                  Become a Supplier
-                </Link>
-              </div>
-            </div>
-            <div className="lg:col-span-5">
-              <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 bg-midnight-teal">
-                <img
-                  src={`${base}images/stitch/services/image_3.png`}
-                  alt="Al FiFi branded distribution fleet"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Supplier Partnership CTA */}
+      <ClosingCtaSection
+        eyebrow="Supplier Partnerships"
+        title="Bring your brand to Saudi Arabia."
+        description="We partner with international confectionery and packaged food manufacturers seeking an established, financially sound import and distribution partner in the Kingdom."
+        primaryLabel="Become a Supplier"
+        primaryTo="/contact?enquiry=Supplier+Partnership#enquiry-form"
+      />
     </div>
   );
 };

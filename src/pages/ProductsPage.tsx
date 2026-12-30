@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { BrandLogosGrid } from '../components/BrandLogosGrid';
+import { ClosingCtaSection } from '../components/ClosingCtaSection';
 import { useStitchReveal } from '../hooks/useStitchReveal';
 
 const PRODUCT_CATEGORIES = [
@@ -215,6 +216,8 @@ export const ProductsPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <ClosingCtaSection />
     </div>
   );
 };
